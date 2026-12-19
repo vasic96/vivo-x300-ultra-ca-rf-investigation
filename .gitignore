@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+# Local research artifacts — never commit (may contain subscriber identifiers)
+efs_dump/
+*.qmdl
+*.pcap
+*.mdb
+qdb_*.txt

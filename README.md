@@ -369,18 +369,16 @@ This report consolidates two independent agent sessions on the same device; both
 
 ## 18. Tooling
 
-Read‑only unless noted. All require root and the diag socket; none bypass secure boot.
+A runnable subset is bundled in [`tools/`](tools/) — see [`tools/README.md`](tools/README.md) for setup and usage. All require root and the on‑device diag socket; **none bypass secure boot**, and the one write‑capable tool is for your **own** device only.
 
-| Tool | Purpose |
-|---|---|
-| `tools/efs2_tool.py` | EFS2 single op: `stat`/`get` (read), `put`/`install`/`rm` (write, explicit) |
-| `tools/qmi_re/offline/efs2_pull2.py` | Batch EFS read with retry; resumable |
-| `tools/efs2_dump.py` | Recursive read‑only dump of the entire EFS tree |
-| `tools/qmi_re/offline/f3_records.py` | Resolve QShrink F3 debug records against the firmware string DB |
-| `tools/parse_uecap.py` | Diff advertised `UE‑EUTRA‑Capability` CA combos |
-| `tools/payload_extract.py` | Pure‑stdlib A/B OTA `payload.bin` (ZSTD) extractor |
-| `tools/mcfg_parse.py` | Qualcomm MCFG TLV parser |
-| `tools/rffe_inventory.py` | RF front‑end part inventory from `rffe_*.mbn` symbols |
+| Tool | Bundled | Purpose |
+|---|:---:|---|
+| `tools/efs2_tool.py` | ✓ | EFS2 client — `stat`/`get` (read); `put`/`install`/`rm` (write; own device, back up first) |
+| `tools/efs2_dump.py` | ✓ | Recursive **read‑only** dump of the entire EFS tree |
+| `tools/f3_records.py` | ✓ | Resolve QShrink F3 debug records against a firmware string DB **you supply** |
+| `tools/parse_uecap.py` | ✓ | Diff advertised `UE‑EUTRA‑Capability` CA combos from tshark dumps |
+
+Described for completeness but **not bundled** (device/firmware‑specific): a batch EFS reader with retry, a pure‑stdlib A/B OTA `payload.bin` (ZSTD) extractor, a Qualcomm MCFG TLV parser, and an RF front‑end part inventory tool.
 
 ---
 
